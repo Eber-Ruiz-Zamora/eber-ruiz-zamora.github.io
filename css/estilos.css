@@ -1,0 +1,248 @@
+/* =====================================================================
+   ESTILOS DEL PORTAFOLIO DE EBER RUIZ ZAMORA
+   Este archivo da el diseño (colores, fuentes, espacios y acomodo)
+   a las dos páginas del sitio: index.html y cv.html.
+   Los comentarios, como este, el navegador los ignora.
+   ===================================================================== */
+
+/* ===== 1. Paleta de colores y fuentes =====
+   :root = "para toda la página". Aquí se guardan las VARIABLES:
+   nombres que guardan un valor para usarlo muchas veces con var().
+   Si cambias un valor aquí, cambia en todo el sitio. */
+:root {
+  --color-principal: #4b2e83; /* morado: títulos y marca */
+  --color-acento: #0b7375; /* turquesa: enlaces y botones */
+  --color-texto: #2b2b2b; /* gris oscuro: texto normal */
+  --color-fondo-suave: #f6f3fb; /* lila muy claro: fondos */
+  --color-borde: #dddddd; /* gris claro: bordes */
+  --fuente-texto: "Inter", Arial, sans-serif; /* letra del texto, con plan B */
+  --fuente-titulos: "Poppins", Arial, sans-serif; /* letra de los títulos */
+}
+
+/* ===== 2. Página =====
+   body es el cuerpo de la página: lo que se pone aquí lo HEREDA
+   todo lo que está adentro (letra y color de texto). */
+body {
+  font-family: var(--fuente-texto); /* letra Inter para todo el texto */
+  color: var(--color-texto); /* color gris oscuro para todo el texto */
+  max-width: 960px; /* la página no se estira más de 960 píxeles */
+  margin: 0 auto; /* 0 arriba y abajo, automático a los lados: CENTRA la página */
+  padding: 20px; /* espacio por dentro, entre el borde y el contenido */
+}
+
+/* ===== 3. Títulos =====
+   La coma aplica la misma regla a varias etiquetas a la vez. */
+h1,
+h2,
+h3 {
+  color: var(--color-principal); /* títulos en morado */
+  font-family: var(--fuente-titulos); /* títulos con la letra Poppins */
+}
+
+/* ===== 4. Texto y listas =====
+   En pantalla el texto va alineado a la izquierda (lo normal en la web). */
+p,
+li {
+  line-height: 1.6; /* más espacio entre renglones: se lee mejor */
+}
+
+/* ===== 5. Enlaces =====
+   Afecta a TODOS los enlaces de la página. */
+a {
+  color: var(--color-acento); /* enlaces en turquesa */
+  font-weight: bold; /* enlaces en negrita */
+}
+
+/* ===== 6. Tabla (experiencia en index.html) ===== */
+table {
+  border-collapse: collapse; /* une los bordes de las celdas en una sola línea */
+}
+
+caption {
+  /* caption = el título de la tabla: Experiencia laboral */
+  font-weight: bold; /* en negrita */
+  color: var(--color-principal); /* en morado */
+  padding-bottom: 8px; /* espacio debajo, antes de la tabla */
+}
+
+th {
+  /* th = celdas de encabezado: Período, Cargo, Empresa */
+  background-color: var(--color-fondo-suave); /* fondo lila, como en Excel */
+  color: var(--color-principal); /* letra morada */
+}
+
+th,
+td {
+  /* th y td = todas las celdas de la tabla */
+  border: 1px solid var(--color-borde); /* borde: 1 píxel, línea continua, gris */
+  padding: 8px; /* espacio dentro de cada celda */
+}
+
+/* ===== 7. Menú de navegación ===== */
+nav {
+  /* nav = el papá; sus hijos son los 5 enlaces del menú */
+  display: flex; /* FLEXBOX: pone a los hijos en fila */
+  gap: 24px; /* espacio entre un enlace y otro */
+}
+
+header {
+  /* header = la barra de arriba que contiene el menú */
+  background-color: var(--color-fondo-suave); /* fondo lila */
+  padding: 16px 20px; /* espacio adentro: 16px arriba y abajo, 20px a los lados */
+  border-radius: 8px; /* esquinas redondeadas */
+  margin-bottom: 24px; /* espacio afuera, debajo de la barra */
+}
+
+nav a {
+  /* "nav a" = solo los enlaces que están DENTRO del menú */
+  text-decoration: none; /* sin subrayado */
+  padding: 6px 12px; /* espacio alrededor, para que parezca un botón */
+  border-radius: 6px; /* esquinas redondeadas del botón */
+  transition:
+    background-color 0.3s,
+    color 0.3s; /* el cambio al pasar el mouse dura 0,3 segundos: se ve suave */
+}
+
+nav a:hover {
+  /* :hover = SOLO mientras el mouse está encima del enlace */
+  background-color: var(--color-acento); /* fondo turquesa */
+  color: white; /* letra blanca, para que se lea sobre el turquesa */
+}
+
+/* ===== 8. Foto al lado del texto: portafolio y hoja de vida =====
+   #inicio = sección con id="inicio" (en index.html)
+   #cv-inicio = sección con id="cv-inicio" (en cv.html)
+   El # selecciona por id. Cada sección tiene 2 hijos: la foto y un div con el texto. */
+#inicio,
+#cv-inicio {
+  display: flex; /* FLEXBOX: foto y texto en fila */
+  align-items: center; /* el texto queda centrado verticalmente respecto a la foto */
+  gap: 32px; /* espacio entre la foto y el texto */
+}
+
+#inicio img,
+#cv-inicio img {
+  /* la foto que está dentro de esas secciones */
+  border-radius: 12px; /* esquinas redondeadas */
+}
+
+/* ===== 9. Proyectos: cuadrícula de tarjetas =====
+   El punto selecciona por clase: class="proyectos-grid".
+   Es la caja (div) que agrupa los 3 article de proyectos. */
+.proyectos-grid {
+  display: grid; /* GRID: arma una cuadrícula */
+  grid-template-columns: 1fr 1fr 1fr; /* 3 columnas iguales (fr = fracción) */
+  gap: 24px; /* espacio entre tarjetas */
+}
+
+.proyectos-grid article {
+  /* cada tarjeta de proyecto */
+  background-color: white; /* fondo blanco */
+  border: 1px solid var(--color-borde); /* borde gris claro */
+  border-radius: 12px; /* esquinas redondeadas */
+  padding: 20px; /* espacio adentro de la tarjeta */
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s; /* el movimiento y la sombra aparecen suavemente */
+}
+
+.proyectos-grid article:hover {
+  /* SOLO mientras el mouse está encima de la tarjeta */
+  transform: translateY(-6px); /* la tarjeta sube 6 píxeles */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* sombra suave: negro al 10% */
+}
+
+.proyectos-grid h3 {
+  /* el nombre del proyecto dentro de la tarjeta */
+  margin-top: 0; /* sin espacio arriba: queda pegado al borde superior */
+}
+
+/* ===== 10. Hoja de vida (cv.html): línea de tiempo =====
+   #experiencia solo existe en cv.html, así que esto no afecta al portafolio. */
+#experiencia article {
+  /* cada cargo */
+  border-left: 4px solid var(--color-acento); /* barra turquesa SOLO a la izquierda */
+  padding-left: 16px; /* separa el texto de la barra */
+  margin-bottom: 24px; /* espacio entre un cargo y otro */
+}
+
+#experiencia h3 {
+  /* el nombre del cargo */
+  margin-bottom: 4px; /* casi pegado a la línea de empresa y fechas */
+}
+
+#experiencia article > p {
+  /* el signo > significa: solo los párrafos que son HIJOS DIRECTOS del article,
+     o sea la línea de empresa y fechas, no el texto de las listas */
+  margin-top: 0; /* sin espacio arriba */
+  color: #666666; /* gris medio */
+  font-size: 14px; /* un poco más pequeño */
+  text-align: left; /* siempre a la izquierda, también en el PDF */
+}
+
+/* ===== 11. Responsive: pantallas pequeñas =====
+   MEDIA QUERY: es como un SI de Excel.
+   "SI es una pantalla (screen) Y mide 768 píxeles de ancho o menos,
+   aplica estas reglas". 768px = tabletas y celulares.
+   screen hace que estas reglas NO se apliquen al imprimir.
+   Fíjate: llaves dentro de llaves. La última llave cierra el @media. */
+@media screen and (max-width: 768px) {
+  #inicio,
+  #cv-inicio {
+    flex-direction: column; /* foto ARRIBA y texto DEBAJO, en columna */
+    text-align: center; /* texto centrado */
+  }
+
+  nav {
+    flex-wrap: wrap; /* si los enlaces no caben, saltan a otra fila */
+    justify-content: center; /* centrados en cada fila */
+    gap: 8px 16px; /* 8px entre filas y 16px entre enlaces */
+  }
+
+  .proyectos-grid {
+    grid-template-columns: 1fr; /* 1 sola columna: una tarjeta debajo de otra */
+  }
+
+  table {
+    display: block; /* la tabla se comporta como una caja */
+    overflow-x: auto; /* si no cabe a lo ancho, se desliza solo la tabla */
+  }
+
+  th,
+  td {
+    padding: 6px; /* celdas más compactas */
+    font-size: 14px; /* letra un poco más pequeña */
+  }
+}
+
+/* ===== 12. Impresión y PDF =====
+   MEDIA QUERY para el papel: estas reglas SOLO se aplican
+   al imprimir o al guardar como PDF (Ctrl + P). */
+@media print {
+  header,
+  footer,
+  .no-imprimir {
+    /* el menú, el pie de página y lo marcado con class="no-imprimir" */
+    display: none; /* NO se muestran en el papel */
+  }
+
+  body {
+    max-width: none; /* usa todo el ancho de la hoja */
+    padding: 0; /* sin espacio extra: la hoja ya tiene márgenes */
+    font-size: 11pt; /* tamaño de letra estándar para papel, en puntos */
+  }
+
+  p {
+    text-align: justify; /* en papel: justificado, como un documento formal */
+    hyphens: auto; /* parte palabras con guion para evitar espacios grandes */
+  }
+
+  a {
+    color: black; /* en papel no se puede hacer clic: enlaces en negro */
+    text-decoration: none; /* sin subrayado */
+  }
+
+  #experiencia article {
+    break-inside: avoid; /* no partir un cargo entre dos hojas */
+  }
+}
