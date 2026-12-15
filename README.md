@@ -24,4 +24,5 @@ Portafolio personal de **Eber Rafael Ruiz Zamora**, ingeniero de sistemas con ex
 
 ## Estado
 
-Versión 1 publicada en diciembre de 2026.
+Versión 1 publicada en diciembre de 2026. Próximo paso: JavaScript.
+git add
