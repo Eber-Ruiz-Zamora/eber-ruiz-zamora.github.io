@@ -237,6 +237,16 @@ nav a:hover {
     hyphens: auto; /* parte palabras con guion para evitar espacios grandes */
   }
 
+  /* El encabezado de la hoja de vida va a la izquierda */
+  #cv-inicio p {
+    text-align: left;
+  }
+
+  /* El enlace del portafolio no se parte en dos renglones */
+  #cv-inicio a {
+    white-space: nowrap;
+  }
+
   a {
     color: black; /* en papel no se puede hacer clic: enlaces en negro */
     text-decoration: none; /* sin subrayado */
