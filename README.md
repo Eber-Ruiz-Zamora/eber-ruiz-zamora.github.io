@@ -21,3 +21,7 @@ Portafolio personal de **Eber Rafael Ruiz Zamora**, ingeniero de sistemas con ex
 
 - Correo: ruzae1@gmail.com
 - GitHub: https://github.com/Eber-Ruiz-Zamora
+
+## Estado
+
+Versión 1 publicada en diciembre de 2026.
