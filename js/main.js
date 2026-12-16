@@ -1,0 +1,42 @@
+// =============================================
+// main.js — JavaScript del portafolio de Eber Ruiz Zamora
+// =============================================
+
+console.log("main.js conectado correctamente");
+
+// ===== Datos de los proyectos =====
+// Un array de objetos: cada { } es un proyecto (como una fila de Excel)
+// Para agregar un proyecto nuevo, se copia una ficha y se cambian sus datos.
+const proyectos = [
+  {
+    titulo: "Mi portafolio web",
+    descripcion:
+      "Sitio personal para mostrar mi perfil, mi experiencia y mis proyectos en un solo lugar, accesible desde cualquier dispositivo.",
+    herramientas: "HTML, CSS, JavaScript, Git y GitHub Pages",
+    estado: "Publicado en diciembre de 2026",
+    categoria: "Web",
+  },
+  {
+    titulo: "Indicadores de salud pública de Bolívar",
+    descripcion:
+      "Tablero para hacer seguimiento a indicadores de salud pública del departamento con datos abiertos, a partir de mi experiencia como analista en la Secretaría de Salud.",
+    herramientas: "MySQL, SQL, Power Query y Power BI",
+    estado: "En construcción (enero de 2027)",
+    categoria: "Power BI",
+  },
+  {
+    titulo: "App de inventario farmacéutico",
+    descripcion:
+      "Aplicación de escritorio para controlar existencias y fechas de vencimiento de medicamentos, y así evitar pérdidas y faltantes.",
+    herramientas: "Python, Tkinter, MySQL y pandas",
+    estado: "En construcción (febrero de 2027)",
+    categoria: "Python",
+  },
+];
+
+// ===== Revisión en la consola =====
+console.table(proyectos);
+
+for (let i = 0; i < proyectos.length; i = i + 1) {
+  console.log(proyectos[i].titulo + " → " + proyectos[i].estado);
+}

@@ -9,12 +9,14 @@ Portafolio personal de **Eber Rafael Ruiz Zamora**, ingeniero de sistemas con ex
 - `index.html`: página principal (inicio, sobre mí, proyectos, hoja de vida y contacto).
 - `cv.html`: hoja de vida completa, lista para imprimir en PDF.
 - `css/estilos.css`: estilos del sitio (colores, fuentes y diseño adaptable a celular).
+- `js/main.js`: JavaScript del sitio (datos de los proyectos).
 - `assets/`: foto de perfil y hoja de vida en PDF.
 
 ## Tecnologías
 
 - HTML5
 - CSS3 (Flexbox, Grid y media queries)
+- JavaScript
 - Git y GitHub Pages
 
 ## Contacto
