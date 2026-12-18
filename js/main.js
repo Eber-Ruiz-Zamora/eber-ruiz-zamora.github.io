@@ -45,3 +45,31 @@ for (let i = 0; i < proyectos.length; i = i + 1) {
 // Busca el <span id="anio"> y le pone el año actual
 const anioActual = new Date().getFullYear();
 document.querySelector("#anio").textContent = anioActual;
+
+// ===== Menú hamburguesa (celular) =====
+const botonMenu = document.querySelector(".menu-boton");
+const menu = document.querySelector("nav");
+
+botonMenu.addEventListener("click", function () {
+  // Pone o quita la clase "abierto" (como un interruptor)
+  menu.classList.toggle("abierto");
+
+  // Cambia el símbolo del botón según el estado del menú
+  if (menu.classList.contains("abierto")) {
+    botonMenu.textContent = "✕";
+    botonMenu.setAttribute("aria-expanded", "true");
+  } else {
+    botonMenu.textContent = "☰";
+    botonMenu.setAttribute("aria-expanded", "false");
+  }
+});
+// Cierra el menú cuando se toca una de sus opciones
+const enlacesMenu = document.querySelectorAll("nav a");
+
+for (let i = 0; i < enlacesMenu.length; i = i + 1) {
+  enlacesMenu[i].addEventListener("click", function () {
+    menu.classList.remove("abierto");
+    botonMenu.textContent = "☰";
+    botonMenu.setAttribute("aria-expanded", "false");
+  });
+}

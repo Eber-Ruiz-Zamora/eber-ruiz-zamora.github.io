@@ -108,7 +108,15 @@ nav a:hover {
   background-color: var(--color-acento); /* fondo turquesa */
   color: white; /* letra blanca, para que se lea sobre el turquesa */
 }
-
+/* Botón del menú hamburguesa: escondido en pantallas grandes */
+.menu-boton {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--color-principal);
+  cursor: pointer;
+}
 /* ===== 8. Foto al lado del texto: portafolio y hoja de vida =====
    #inicio = sección con id="inicio" (en index.html)
    #cv-inicio = sección con id="cv-inicio" (en cv.html)
@@ -193,10 +201,22 @@ nav a:hover {
     text-align: center; /* texto centrado */
   }
 
+  /* Menú hamburguesa: el botón aparece y el menú se esconde */
+  .menu-boton {
+    display: block;
+  }
+
   nav {
-    flex-wrap: wrap; /* si los enlaces no caben, saltan a otra fila */
-    justify-content: center; /* centrados en cada fila */
-    gap: 8px 16px; /* 8px entre filas y 16px entre enlaces */
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Cuando JavaScript le pone la clase "abierto", el menú aparece */
+  nav.abierto {
+    display: flex;
+    margin-top: 12px;
   }
 
   .proyectos-grid {
