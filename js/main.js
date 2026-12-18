@@ -40,3 +40,8 @@ console.table(proyectos);
 for (let i = 0; i < proyectos.length; i = i + 1) {
   console.log(proyectos[i].titulo + " → " + proyectos[i].estado);
 }
+
+// ===== Año automático en el pie de página =====
+// Busca el <span id="anio"> y le pone el año actual
+const anioActual = new Date().getFullYear();
+document.querySelector("#anio").textContent = anioActual;
