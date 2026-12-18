@@ -15,6 +15,7 @@ const proyectos = [
     herramientas: "HTML, CSS, JavaScript, Git y GitHub Pages",
     estado: "Publicado en diciembre de 2026",
     categoria: "Web",
+    enlace: "https://github.com/Eber-Ruiz-Zamora/eber-ruiz-zamora.github.io",
   },
   {
     titulo: "Indicadores de salud pública de Bolívar",
@@ -23,6 +24,7 @@ const proyectos = [
     herramientas: "MySQL, SQL, Power Query y Power BI",
     estado: "En construcción (enero de 2027)",
     categoria: "Power BI",
+    enlace: "https://github.com/Eber-Ruiz-Zamora",
   },
   {
     titulo: "App de inventario farmacéutico",
@@ -31,18 +33,38 @@ const proyectos = [
     herramientas: "Python, Tkinter, MySQL y pandas",
     estado: "En construcción (febrero de 2027)",
     categoria: "Python",
+    enlace: "https://github.com/Eber-Ruiz-Zamora",
   },
 ];
 
-// ===== Revisión en la consola =====
-console.table(proyectos);
+// ===== Tarjetas de proyectos (se crean solas desde la lista) =====
+// Busca el contenedor vacío de index.html donde van las tarjetas
+const listaProyectos = document.querySelector("#lista-proyectos");
 
-for (let i = 0; i < proyectos.length; i = i + 1) {
-  console.log(proyectos[i].titulo + " → " + proyectos[i].estado);
+// Plantilla: recibe UNA ficha y devuelve el HTML de SU tarjeta
+function crearTarjeta(proyecto) {
+  return `
+    <article>
+      <h3>${proyecto.titulo}</h3>
+      <p>${proyecto.descripcion}</p>
+      <ul>
+        <li><strong>Herramientas:</strong> ${proyecto.herramientas}</li>
+        <li><strong>Estado:</strong> ${proyecto.estado}</li>
+        <li><a href="${proyecto.enlace}" target="_blank">Ver en GitHub</a></li>
+      </ul>
+    </article>
+  `;
+}
+
+// Solo en las páginas que tienen el contenedor (index.html sí, cv.html no)
+if (listaProyectos) {
+  for (const proyecto of proyectos) {
+    listaProyectos.innerHTML += crearTarjeta(proyecto);
+  }
 }
 
 // ===== Año automático en el pie de página =====
-// Busca el <span id="anio"> y le pone el año actual
+// Busca el span con id "anio" y le pone el año actual
 const anioActual = new Date().getFullYear();
 document.querySelector("#anio").textContent = anioActual;
 
@@ -63,11 +85,12 @@ botonMenu.addEventListener("click", function () {
     botonMenu.setAttribute("aria-expanded", "false");
   }
 });
+
 // Cierra el menú cuando se toca una de sus opciones
 const enlacesMenu = document.querySelectorAll("nav a");
 
-for (let i = 0; i < enlacesMenu.length; i = i + 1) {
-  enlacesMenu[i].addEventListener("click", function () {
+for (const enlace of enlacesMenu) {
+  enlace.addEventListener("click", function () {
     menu.classList.remove("abierto");
     botonMenu.textContent = "☰";
     botonMenu.setAttribute("aria-expanded", "false");
