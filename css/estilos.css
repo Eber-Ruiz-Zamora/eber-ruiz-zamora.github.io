@@ -8,12 +8,17 @@
 /* ===== 1. Paleta de colores y fuentes =====
    :root = "para toda la página". Aquí se guardan las VARIABLES:
    nombres que guardan un valor para usarlo muchas veces con var().
-   Si cambias un valor aquí, cambia en todo el sitio. */
+   Si cambias un valor aquí, cambia en todo el sitio.
+   El modo oscuro (sección 12) solo cambia estos valores. */
 :root {
   --color-principal: #4b2e83; /* morado: títulos y marca */
   --color-acento: #0b7375; /* turquesa: enlaces y botones */
+  --color-sobre-acento: white; /* letra encima del turquesa */
   --color-texto: #2b2b2b; /* gris oscuro: texto normal */
-  --color-fondo-suave: #f6f3fb; /* lila muy claro: fondos */
+  --color-texto-suave: #666666; /* gris medio: textos secundarios */
+  --color-fondo: white; /* fondo de la página */
+  --color-fondo-suave: #f6f3fb; /* lila muy claro: barra del menú y tablas */
+  --color-tarjeta: white; /* fondo de tarjetas, campos y botones */
   --color-borde: #dddddd; /* gris claro: bordes */
   --fuente-texto: "Inter", Arial, sans-serif; /* letra del texto, con plan B */
   --fuente-titulos: "Poppins", Arial, sans-serif; /* letra de los títulos */
@@ -25,9 +30,13 @@
 body {
   font-family: var(--fuente-texto); /* letra Inter para todo el texto */
   color: var(--color-texto); /* color gris oscuro para todo el texto */
+  background-color: var(--color-fondo); /* fondo de la página */
   max-width: 960px; /* la página no se estira más de 960 píxeles */
   margin: 0 auto; /* 0 arriba y abajo, automático a los lados: CENTRA la página */
   padding: 20px; /* espacio por dentro, entre el borde y el contenido */
+  transition:
+    background-color 0.3s,
+    color 0.3s; /* el cambio a modo oscuro se ve suave */
 }
 
 /* ===== 3. Títulos =====
@@ -106,7 +115,9 @@ nav a {
 nav a:hover {
   /* :hover = SOLO mientras el mouse está encima del enlace */
   background-color: var(--color-acento); /* fondo turquesa */
-  color: white; /* letra blanca, para que se lea sobre el turquesa */
+  color: var(
+    --color-sobre-acento
+  ); /* letra clara, para que se lea sobre el turquesa */
 }
 
 /* Botón del menú hamburguesa: escondido en pantallas grandes */
@@ -153,7 +164,9 @@ nav a:hover {
   padding: 6px 16px; /* espacio adentro del botón */
   border: 2px solid var(--color-acento); /* borde turquesa */
   border-radius: 20px; /* forma de píldora */
-  background-color: white;
+  background-color: var(
+    --color-tarjeta
+  ); /* fondo blanco (oscuro en modo oscuro) */
   color: var(--color-acento); /* letra turquesa */
   cursor: pointer; /* manito al pasar el mouse */
   transition:
@@ -165,7 +178,7 @@ nav a:hover {
 .filtro:hover,
 .filtro.activo {
   background-color: var(--color-acento); /* fondo turquesa */
-  color: white; /* letra blanca */
+  color: var(--color-sobre-acento); /* letra clara */
 }
 
 /* La cuadrícula de tarjetas.
@@ -179,7 +192,9 @@ nav a:hover {
 
 .proyectos-grid article {
   /* cada tarjeta de proyecto */
-  background-color: white; /* fondo blanco */
+  background-color: var(
+    --color-tarjeta
+  ); /* fondo blanco (oscuro en modo oscuro) */
   border: 1px solid var(--color-borde); /* borde gris claro */
   border-radius: 12px; /* esquinas redondeadas */
   padding: 20px; /* espacio adentro de la tarjeta */
@@ -199,7 +214,48 @@ nav a:hover {
   margin-top: 0; /* sin espacio arriba: queda pegado al borde superior */
 }
 
-/* ===== 10. Hoja de vida (cv.html): línea de tiempo =====
+/* ===== 10. Formulario de contacto ===== */
+input,
+textarea {
+  width: 100%; /* ocupan todo el ancho disponible... */
+  max-width: 500px; /* ...pero no más de 500 píxeles */
+  padding: 8px; /* espacio adentro */
+  border: 1px solid var(--color-borde); /* borde gris claro */
+  border-radius: 6px; /* esquinas redondeadas */
+  background-color: var(--color-tarjeta); /* fondo del campo */
+  color: var(--color-texto); /* color de lo que se escribe */
+  font-family: var(--fuente-texto); /* la misma letra del sitio */
+  font-size: 15px;
+  box-sizing: border-box; /* el padding no los hace más anchos */
+}
+
+input:focus,
+textarea:focus {
+  /* :focus = mientras el visitante está escribiendo en el campo */
+  outline: 2px solid var(--color-acento); /* contorno turquesa */
+  border-color: var(--color-acento);
+}
+
+button[type="submit"] {
+  /* el botón Enviar mensaje, con el estilo de los filtros */
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 20px; /* espacio adentro */
+  border: none; /* sin borde */
+  border-radius: 20px; /* forma de píldora */
+  background-color: var(--color-acento); /* turquesa */
+  color: var(--color-sobre-acento); /* letra clara */
+  cursor: pointer; /* manito al pasar el mouse */
+}
+
+.form-estado {
+  /* el mensaje de confirmación que escribe JavaScript */
+  color: var(--color-acento); /* turquesa */
+  font-weight: bold; /* en negrita */
+}
+
+/* ===== 11. Hoja de vida (cv.html): línea de tiempo =====
    #experiencia solo existe en cv.html, así que esto no afecta al portafolio. */
 #experiencia article {
   /* cada cargo */
@@ -217,12 +273,45 @@ nav a:hover {
   /* el signo > significa: solo los párrafos que son HIJOS DIRECTOS del article,
      o sea la línea de empresa y fechas, no el texto de las listas */
   margin-top: 0; /* sin espacio arriba */
-  color: #666666; /* gris medio */
+  color: var(--color-texto-suave); /* gris medio */
   font-size: 14px; /* un poco más pequeño */
   text-align: left; /* siempre a la izquierda, también en el PDF */
 }
 
-/* ===== 11. Responsive: pantallas pequeñas =====
+/* ===== 12. Modo oscuro =====
+   Cuando JavaScript le pone la clase "oscuro" al body, estas variables
+   REEMPLAZAN a las de :root. Como todo el sitio usa var(), todo cambia solo. */
+body.oscuro {
+  --color-principal: #c3a8ff; /* morado claro: se lee sobre fondo oscuro */
+  --color-acento: #4fd1d3; /* turquesa claro */
+  --color-sobre-acento: #10141a; /* letra oscura encima del turquesa claro */
+  --color-texto: #e6e3ee; /* texto casi blanco */
+  --color-texto-suave: #a9a4b8; /* gris claro */
+  --color-fondo: #16131d; /* fondo de la página: casi negro con tono morado */
+  --color-fondo-suave: #241f2f; /* barra del menú y encabezados de tabla */
+  --color-tarjeta: #1f1b28; /* tarjetas, campos y botones */
+  --color-borde: #3a3448; /* bordes discretos */
+}
+
+/* Botón de modo oscuro: fijo abajo a la derecha, siempre visible */
+.modo-boton {
+  position: fixed; /* fijo en la pantalla: no se mueve al bajar la página */
+  bottom: 20px; /* a 20 píxeles del borde de abajo */
+  right: 20px; /* a 20 píxeles del borde derecho */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%; /* 50% = círculo */
+  border: 2px solid var(--color-acento); /* borde turquesa */
+  background-color: var(
+    --color-tarjeta
+  ); /* fondo blanco (oscuro en modo oscuro) */
+  font-size: 22px; /* tamaño del ícono */
+  cursor: pointer; /* manito al pasar el mouse */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* sombra suave */
+  z-index: 10; /* queda POR ENCIMA del resto de la página */
+}
+
+/* ===== 13. Responsive: pantallas pequeñas =====
    MEDIA QUERY: es como un SI de Excel.
    "SI es una pantalla (screen) Y mide 768 píxeles de ancho o menos,
    aplica estas reglas". 768px = tabletas y celulares.
@@ -241,9 +330,9 @@ nav a:hover {
   }
 
   nav {
-    display: none;
-    flex-direction: column;
-    align-items: center;
+    display: none; /* menú escondido hasta tocar el botón */
+    flex-direction: column; /* cuando se abre, en columna */
+    align-items: center; /* centrado */
     gap: 8px;
   }
 
@@ -269,15 +358,29 @@ nav a:hover {
   }
 }
 
-/* ===== 12. Impresión y PDF =====
+/* ===== 14. Impresión y PDF =====
    MEDIA QUERY para el papel: estas reglas SOLO se aplican
    al imprimir o al guardar como PDF (Ctrl + P). */
 @media print {
   header,
   footer,
-  .no-imprimir {
-    /* el menú, el pie de página y lo marcado con class="no-imprimir" */
+  .no-imprimir,
+  .modo-boton {
+    /* el menú, el pie de página, lo marcado con class="no-imprimir"
+       y el botón de modo oscuro */
     display: none; /* NO se muestran en el papel */
+  }
+
+  /* Si se imprime en modo oscuro, el papel sale con los colores claros */
+  body.oscuro {
+    --color-principal: #4b2e83;
+    --color-acento: #0b7375;
+    --color-texto: #2b2b2b;
+    --color-texto-suave: #666666;
+    --color-fondo: white;
+    --color-fondo-suave: #f6f3fb;
+    --color-tarjeta: white;
+    --color-borde: #dddddd;
   }
 
   body {

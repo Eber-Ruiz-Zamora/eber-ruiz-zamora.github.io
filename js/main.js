@@ -1,10 +1,12 @@
 // =============================================
 // main.js — JavaScript del portafolio de Eber Ruiz Zamora
+// Lo usan index.html y cv.html. Cada bloque revisa primero
+// si la página tiene lo que necesita (con if), para no dar error.
 // =============================================
 
 console.log("main.js conectado correctamente");
 
-// ===== Datos de los proyectos =====
+// ===== 1. Datos de los proyectos =====
 // Un array de objetos: cada { } es un proyecto (como una fila de Excel)
 // Para agregar un proyecto nuevo, se copia una ficha y se cambian sus datos.
 const proyectos = [
@@ -37,11 +39,12 @@ const proyectos = [
   },
 ];
 
-// ===== Tarjetas de proyectos (se crean solas desde la lista) =====
+// ===== 2. Tarjetas de proyectos (se crean solas desde la lista) =====
 // Busca el contenedor vacío de index.html donde van las tarjetas
 const listaProyectos = document.querySelector("#lista-proyectos");
 
-// Plantilla: recibe UNA ficha y devuelve el HTML de SU tarjeta
+// Plantilla: recibe UNA ficha y devuelve el HTML de SU tarjeta.
+// Las comillas invertidas permiten varias líneas y meter datos con ${ }
 function crearTarjeta(proyecto) {
   return `
     <article>
@@ -60,12 +63,14 @@ function crearTarjeta(proyecto) {
 function mostrarProyectos(categoria) {
   listaProyectos.innerHTML = ""; // vacía la caja antes de dibujar
   for (const proyecto of proyectos) {
+    // || significa "o": basta con que una de las dos condiciones se cumpla
     if (categoria === "Todos" || proyecto.categoria === categoria) {
       listaProyectos.innerHTML += crearTarjeta(proyecto);
     }
   }
 }
 
+// ===== 3. Filtros =====
 // Solo en las páginas que tienen el contenedor (index.html sí, cv.html no)
 if (listaProyectos) {
   mostrarProyectos("Todos"); // al cargar, se ven todos
@@ -74,45 +79,168 @@ if (listaProyectos) {
   const botonesFiltro = document.querySelectorAll(".filtro");
   for (const boton of botonesFiltro) {
     boton.addEventListener("click", function () {
+      // 1) despinta todos los botones
       for (const otro of botonesFiltro) {
         otro.classList.remove("activo");
       }
+      // 2) pinta el botón elegido
       boton.classList.add("activo");
+      // 3) dibuja las tarjetas de su categoría (lee el data-categoria del botón)
       mostrarProyectos(boton.dataset.categoria);
     });
   }
 }
 
-// ===== Año automático en el pie de página =====
+// ===== 4. Año automático en el pie de página =====
 // Busca el span con id "anio" y le pone el año actual
-const anioActual = new Date().getFullYear();
-document.querySelector("#anio").textContent = anioActual;
+const spanAnio = document.querySelector("#anio");
+if (spanAnio) {
+  spanAnio.textContent = new Date().getFullYear();
+}
 
-// ===== Menú hamburguesa (celular) =====
+// ===== 5. Menú hamburguesa (celular) =====
 const botonMenu = document.querySelector(".menu-boton");
 const menu = document.querySelector("nav");
 
-botonMenu.addEventListener("click", function () {
-  // Pone o quita la clase "abierto" (como un interruptor)
-  menu.classList.toggle("abierto");
+if (botonMenu) {
+  botonMenu.addEventListener("click", function () {
+    // Pone o quita la clase "abierto" (como un interruptor)
+    menu.classList.toggle("abierto");
 
-  // Cambia el símbolo del botón según el estado del menú
-  if (menu.classList.contains("abierto")) {
-    botonMenu.textContent = "✕";
-    botonMenu.setAttribute("aria-expanded", "true");
-  } else {
-    botonMenu.textContent = "☰";
-    botonMenu.setAttribute("aria-expanded", "false");
+    // Cambia el símbolo del botón según el estado del menú
+    if (menu.classList.contains("abierto")) {
+      botonMenu.textContent = "✕";
+      botonMenu.setAttribute("aria-expanded", "true");
+    } else {
+      botonMenu.textContent = "☰";
+      botonMenu.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Cierra el menú cuando se toca una de sus opciones
+  const enlacesMenu = document.querySelectorAll("nav a");
+  for (const enlace of enlacesMenu) {
+    enlace.addEventListener("click", function () {
+      menu.classList.remove("abierto");
+      botonMenu.textContent = "☰";
+      botonMenu.setAttribute("aria-expanded", "false");
+    });
   }
-});
+}
 
-// Cierra el menú cuando se toca una de sus opciones
-const enlacesMenu = document.querySelectorAll("nav a");
+// ===== 6. Formulario de contacto =====
+// Al enviar, manda los datos a FormSubmit, que los reenvía a ruzae1@gmail.com.
+// No necesita servidor propio ni que el visitante tenga un programa de correo.
+const formContacto = document.querySelector("#form-contacto");
+const formEstado = document.querySelector("#form-estado");
 
-for (const enlace of enlacesMenu) {
-  enlace.addEventListener("click", function () {
-    menu.classList.remove("abierto");
-    botonMenu.textContent = "☰";
-    botonMenu.setAttribute("aria-expanded", "false");
+if (formContacto) {
+  // async = esta función tiene que ESPERAR una respuesta de internet
+  formContacto.addEventListener("submit", async function (evento) {
+    evento.preventDefault(); // evita que la página se recargue
+
+    // .value = lo que el visitante escribió; .trim() quita espacios sobrantes
+    const nombre = document.querySelector("#nombre").value.trim();
+    const correo = document.querySelector("#correo").value.trim();
+    const mensaje = document.querySelector("#mensaje").value.trim();
+
+    formEstado.textContent = "Enviando mensaje...";
+
+    // try / catch = "intenta enviar; si falla internet, avisa sin romper la página"
+    try {
+      // fetch = enviar datos a otra página de internet.
+      // await = esperar la respuesta antes de seguir
+      const respuesta = await fetch(
+        "https://formsubmit.co/ajax/8ba69ffa96859d7de63cf8f29b613604",
+        {
+          method: "POST", // POST = enviar datos
+          headers: {
+            "Content-Type": "application/json", // los datos van en formato JSON
+            Accept: "application/json", // la respuesta también
+          },
+          // JSON.stringify convierte la ficha en texto para enviarla
+          body: JSON.stringify({
+            _subject: "Nuevo mensaje desde tu portafolio", // asunto del correo
+            _template: "table", // el correo llega como una tabla ordenada
+            name: nombre,
+            email: correo, // así puedes responderle directo al visitante
+            message: mensaje,
+          }),
+        },
+      );
+
+      if (respuesta.ok) {
+        // ok = el envío salió bien
+        formEstado.textContent =
+          "¡Gracias, " +
+          nombre +
+          "! Tu mensaje fue enviado. Te responderé pronto.";
+        formContacto.reset(); // limpia los campos
+      } else {
+        formEstado.textContent =
+          "No se pudo enviar. Escríbeme directamente a ruzae1@gmail.com.";
+      }
+    } catch (error) {
+      // sin internet o el servicio no respondió
+      formEstado.textContent =
+        "No se pudo enviar. Revisa tu conexión o escríbeme a ruzae1@gmail.com.";
+    }
+  });
+}
+
+// ===== 7. Modo oscuro =====
+// Pone o quita la clase "oscuro" en el body; el CSS cambia los colores.
+// La elección se guarda en el navegador (localStorage) para la próxima visita.
+const botonModo = document.querySelector(".modo-boton");
+
+// Aplica el modo: true = oscuro, false = claro
+function aplicarModo(oscuro) {
+  if (oscuro) {
+    document.body.classList.add("oscuro");
+  } else {
+    document.body.classList.remove("oscuro");
+  }
+
+  // El ícono muestra a qué modo se CAMBIA al hacer clic
+  if (botonModo) {
+    if (oscuro) {
+      botonModo.textContent = "☀️";
+      botonModo.setAttribute("aria-label", "Activar modo claro");
+    } else {
+      botonModo.textContent = "🌙";
+      botonModo.setAttribute("aria-label", "Activar modo oscuro");
+    }
+  }
+}
+
+// Guarda la elección en el navegador.
+// try / catch = "intenta; si el navegador no deja guardar, no pasa nada"
+function guardarModo(valor) {
+  try {
+    localStorage.setItem("modo", valor);
+  } catch (error) {
+    // sin permiso para guardar: el modo solo dura mientras la página esté abierta
+  }
+}
+
+// Al cargar la página: lee lo que se guardó la última vez
+let modoGuardado = null;
+try {
+  modoGuardado = localStorage.getItem("modo");
+} catch (error) {
+  modoGuardado = null;
+}
+aplicarModo(modoGuardado === "oscuro");
+
+// Al hacer clic en el botón: cambia al modo contrario y lo guarda
+if (botonModo) {
+  botonModo.addEventListener("click", function () {
+    if (document.body.classList.contains("oscuro")) {
+      aplicarModo(false);
+      guardarModo("claro");
+    } else {
+      aplicarModo(true);
+      guardarModo("oscuro");
+    }
   });
 }

@@ -1,24 +1,40 @@
 <!doctype html>
+<!-- doctype: le dice al navegador que esta es una página HTML moderna (HTML5) -->
 <html lang="es">
+  <!-- lang="es": el contenido está en español -->
+
+  <!-- ===== HEAD: información de la página que NO se ve ===== -->
   <head>
+    <!-- Juego de caracteres: permite tildes, ñ y símbolos -->
     <meta charset="UTF-8" />
+    <!-- Hace que la página se adapte al ancho del celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Texto de la pestaña del navegador -->
     <title>Hoja de vida | Eber Ruiz Zamora</title>
+
+    <!-- Fuentes de Google: Inter (texto) y Poppins (títulos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- La misma hoja de estilos del portafolio -->
     <link rel="stylesheet" href="css/estilos.css" />
-    <script src="js/main.js" defer></script>git status
+    <!-- El mismo JavaScript: aquí usa el menú, el año y el modo oscuro -->
+    <script src="js/main.js" defer></script>
   </head>
+
+  <!-- ===== BODY: todo lo que el visitante ve ===== -->
   <body>
-    <!-- Encabezado con menú: lleva de vuelta al portafolio -->
+    <!-- Encabezado con menú: lleva de vuelta a las secciones del portafolio -->
     <header>
+      <!-- Botón hamburguesa: solo se ve en el celular -->
       <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">
         ☰
       </button>
+      <!-- index.html#seccion = ir a otra página y bajar a esa sección -->
       <nav>
         <a href="index.html#inicio">Inicio</a>
         <a href="index.html#sobre-mi">Sobre mí</a>
@@ -29,7 +45,7 @@
     </header>
 
     <main>
-      <!-- Encabezado de la hoja de vida: foto al lado del texto -->
+      <!-- ===== Encabezado de la hoja de vida: foto al lado del texto ===== -->
       <section id="cv-inicio">
         <img
           src="assets/img/foto-eber.jpg"
@@ -42,12 +58,14 @@
             <strong>Ingeniero de Sistemas</strong> | Análisis de datos para
             salud y logística farmacéutica
           </p>
+          <!-- Datos de contacto y enlace al portafolio (también sale al imprimir) -->
           <p>
             Cartagena de Indias, Colombia · ruzae1@gmail.com ·
             <a href="https://eber-ruiz-zamora.github.io"
               >eber-ruiz-zamora.github.io</a
             >
           </p>
+          <!-- class="no-imprimir": este párrafo NO sale en el papel ni en el PDF -->
           <p class="no-imprimir">
             <a href="assets/docs/hoja-de-vida-eber-ruiz.pdf" download
               >Descargar en PDF</a
@@ -57,7 +75,7 @@
         </div>
       </section>
 
-      <!-- Perfil -->
+      <!-- ===== Perfil profesional ===== -->
       <section id="perfil">
         <h2>Perfil profesional</h2>
         <p>
@@ -70,12 +88,14 @@
         </p>
       </section>
 
-      <!-- Experiencia: un article por cargo -->
+      <!-- ===== Experiencia: un article por cargo =====
+           El CSS le pone a cada article una barra turquesa a la izquierda (línea de tiempo) -->
       <section id="experiencia">
         <h2>Experiencia laboral</h2>
 
         <article>
           <h3>Administrador de punto de venta</h3>
+          <!-- Empresa y fechas: el CSS las pone en gris y más pequeñas -->
           <p>Droguería y Variedades Misericordia de Dios · 2020 – 2025</p>
           <ul>
             <li>Compras y pedidos a proveedores.</li>
@@ -111,6 +131,7 @@
         <article>
           <h3>Jefe de almacén y droguerías</h3>
           <p>Clínicas y hospitales de Cartagena · 1997 – 2006</p>
+          <!-- Lista de los cargos de esta etapa, del más reciente al más antiguo -->
           <ul>
             <li>
               Administrador de punto de venta, Inversiones Romero (2005 – 2006).
@@ -128,7 +149,7 @@
         </article>
       </section>
 
-      <!-- Formación -->
+      <!-- ===== Formación ===== -->
       <section id="formacion">
         <h2>Formación</h2>
         <ul>
@@ -154,7 +175,7 @@
         </ul>
       </section>
 
-      <!-- Habilidades e idiomas -->
+      <!-- ===== Habilidades e idiomas ===== -->
       <section id="habilidades">
         <h2>Habilidades</h2>
         <ul>
@@ -184,10 +205,16 @@
           <li><strong>Español:</strong> nativo</li>
           <li><strong>Inglés:</strong> básico</li>
         </ul>
+        <!-- Los datos de las referencias no se publican en internet, por privacidad -->
         <p>Referencias laborales y personales disponibles a solicitud.</p>
       </section>
     </main>
 
+    <!-- ===== Pie de página: el año lo pone JavaScript ===== -->
     <footer>© <span id="anio">2026</span> Eber Ruiz Zamora</footer>
+
+    <!-- Botón de modo oscuro: el CSS lo deja fijo abajo a la derecha
+         y JavaScript cambia el tema. No sale al imprimir -->
+    <button class="modo-boton" aria-label="Activar modo oscuro">🌙</button>
   </body>
 </html>

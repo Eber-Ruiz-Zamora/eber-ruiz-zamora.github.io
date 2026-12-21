@@ -1,24 +1,40 @@
 <!doctype html>
+<!-- doctype: le dice al navegador que esta es una página HTML moderna (HTML5) -->
 <html lang="es">
+  <!-- lang="es": el contenido está en español (ayuda a Google y a los lectores de pantalla) -->
+
+  <!-- ===== HEAD: información de la página que NO se ve, pero el navegador necesita ===== -->
   <head>
+    <!-- Juego de caracteres: permite tildes, ñ y símbolos -->
     <meta charset="UTF-8" />
+    <!-- Hace que la página se adapte al ancho del celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Texto de la pestaña del navegador -->
     <title>Eber Ruiz Zamora | Portafolio</title>
+
+    <!-- Fuentes de Google: Inter (texto) y Poppins (títulos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Hoja de estilos: colores, fuentes y diseño -->
     <link rel="stylesheet" href="css/estilos.css" />
+    <!-- JavaScript: defer = se ejecuta cuando la página terminó de cargar -->
     <script src="js/main.js" defer></script>
   </head>
+
+  <!-- ===== BODY: todo lo que el visitante ve ===== -->
   <body>
-    <!-- Encabezado con menú -->
+    <!-- Encabezado con el menú -->
     <header>
+      <!-- Botón hamburguesa: solo se ve en el celular (CSS); lo abre y cierra JavaScript -->
       <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">
         ☰
       </button>
+      <!-- Menú: cada enlace con # lleva a la sección que tiene ese id -->
       <nav>
         <a href="#inicio">Inicio</a>
         <a href="#sobre-mi">Sobre mí</a>
@@ -28,16 +44,19 @@
       </nav>
     </header>
 
-    <!-- Contenido principal -->
+    <!-- Contenido principal (main): hay uno solo por página -->
     <main>
-      <!-- Sección Inicio -->
+      <!-- ===== Sección Inicio: foto, nombre y presentación ===== -->
       <section id="inicio">
+        <!-- alt: describe la foto para quien no puede verla -->
         <img
           src="assets/img/foto-eber.jpg"
           alt="Foto de Eber Ruiz Zamora"
           width="200"
         />
+        <!-- Caja con el texto que va al lado de la foto (Flexbox en el CSS) -->
         <div class="inicio-texto">
+          <!-- h1: el título más importante; uno solo por página -->
           <h1>Eber Ruiz Zamora</h1>
           <p>
             <strong>Ingeniero de Sistemas</strong> | Análisis de datos para
@@ -49,8 +68,10 @@
             Cartagena, Colombia.
           </p>
 
+          <!-- Enlaces rápidos: a los proyectos y para descargar el PDF -->
           <p>
             <a href="#proyectos">Ver proyectos</a> |
+            <!-- download: descarga el archivo en vez de abrirlo -->
             <a href="assets/docs/hoja-de-vida-eber-ruiz.pdf" download
               >Descargar hoja de vida</a
             >
@@ -58,7 +79,7 @@
         </div>
       </section>
 
-      <!-- Sección Sobre mí -->
+      <!-- ===== Sección Sobre mí ===== -->
       <section id="sobre-mi">
         <h2>Sobre mí</h2>
         <p>
@@ -76,6 +97,8 @@
           construir herramientas que ayuden a tomar mejores decisiones con
           datos.
         </p>
+
+        <!-- Lista de habilidades: ul = lista con viñetas; li = cada elemento -->
         <h3>Habilidades</h3>
         <ul>
           <li>
@@ -105,21 +128,26 @@
         </ul>
       </section>
 
-      <!-- Sección Proyectos -->
+      <!-- ===== Sección Proyectos ===== -->
       <section id="proyectos">
         <h2>Proyectos</h2>
-        <!-- Botones para filtrar los proyectos por categoría -->
+
+        <!-- Botones para filtrar los proyectos por categoría.
+             data-categoria guarda la categoría que filtra cada botón;
+             debe escribirse igual que la categoria de las fichas en main.js -->
         <div class="filtros">
           <button class="filtro activo" data-categoria="Todos">Todos</button>
           <button class="filtro" data-categoria="Web">Web</button>
           <button class="filtro" data-categoria="Power BI">Power BI</button>
           <button class="filtro" data-categoria="Python">Python</button>
         </div>
-        <!-- Las tarjetas las crea JavaScript (js/main.js) desde la lista "proyectos" -->
+
+        <!-- Caja vacía: JavaScript (js/main.js) dibuja aquí las tarjetas
+             desde la lista "proyectos". Para agregar un proyecto, se edita main.js -->
         <div class="proyectos-grid" id="lista-proyectos"></div>
       </section>
 
-      <!-- Sección Hoja de vida -->
+      <!-- ===== Sección Hoja de vida (resumen) ===== -->
       <section id="hoja-de-vida">
         <h2>Hoja de vida</h2>
         <p>
@@ -129,6 +157,8 @@
         </p>
         <h3>Experiencia</h3>
 
+        <!-- Tabla: caption = título; thead = encabezados; tbody = datos;
+             tr = fila; th = celda de título; td = celda normal -->
         <table>
           <caption>
             Experiencia laboral
@@ -163,6 +193,7 @@
             </tr>
           </tbody>
         </table>
+
         <h3>Formación</h3>
         <ul>
           <li>
@@ -177,6 +208,8 @@
             Informáticos del Valle (2016)
           </li>
         </ul>
+
+        <!-- Enlaces a la hoja de vida completa (cv.html) y al PDF -->
         <p>
           <a href="cv.html">Ver hoja de vida completa</a> |
           <a href="assets/docs/hoja-de-vida-eber-ruiz.pdf" download
@@ -185,7 +218,7 @@
         </p>
       </section>
 
-      <!-- Sección Contacto -->
+      <!-- ===== Sección Contacto ===== -->
       <section id="contacto">
         <h2>Contacto</h2>
         <p>
@@ -193,7 +226,11 @@
           Escríbeme.
         </p>
 
-        <form>
+        <!-- Formulario: al enviarlo, JavaScript abre el correo del visitante
+             con el mensaje ya escrito para ruzae1@gmail.com -->
+        <form id="form-contacto">
+          <!-- label for = id del campo: al hacer clic en el texto, se activa el campo.
+               required = obligatorio: no deja enviar si está vacío -->
           <p>
             <label for="nombre">Nombre</label><br />
             <input
@@ -205,6 +242,7 @@
             />
           </p>
           <p>
+            <!-- type="email": revisa que tenga forma de correo (con @) -->
             <label for="correo">Correo electrónico</label><br />
             <input
               type="email"
@@ -215,6 +253,7 @@
             />
           </p>
           <p>
+            <!-- textarea: campo de varias líneas; rows = alto en renglones -->
             <label for="mensaje">Mensaje</label><br />
             <textarea
               id="mensaje"
@@ -225,12 +264,18 @@
             ></textarea>
           </p>
           <p>
+            <!-- type="submit": este botón envía el formulario -->
             <button type="submit">Enviar mensaje</button>
           </p>
+          <!-- Aquí JavaScript escribe el mensaje de confirmación.
+               role="status": los lectores de pantalla lo leen en voz alta -->
+          <p id="form-estado" class="form-estado" role="status"></p>
         </form>
 
+        <!-- Otras formas de contacto: mailto abre el correo -->
         <p>
           <a href="mailto:ruzae1@gmail.com">ruzae1@gmail.com</a> |
+          <!-- target="_blank": abre el enlace en una pestaña nueva -->
           <a
             href="https://www.linkedin.com/in/eber-ruiz-ingeniero-sistema-base-datos"
             target="_blank"
@@ -244,8 +289,9 @@
       </section>
     </main>
 
-    <!-- Pie de página -->
+    <!-- ===== Pie de página ===== -->
     <footer>
+      <!-- El año lo pone JavaScript (busca el span con id "anio") -->
       <p>© <span id="anio">2026</span> Eber Ruiz Zamora</p>
       <p>
         <a href="https://github.com/Eber-Ruiz-Zamora" target="_blank">GitHub</a>
@@ -257,5 +303,9 @@
         >
       </p>
     </footer>
+
+    <!-- Botón de modo oscuro (Parte B de la sesión 27).
+         El CSS lo deja fijo abajo a la derecha y JavaScript cambia el tema -->
+    <button class="modo-boton" aria-label="Activar modo oscuro">🌙</button>
   </body>
 </html>
