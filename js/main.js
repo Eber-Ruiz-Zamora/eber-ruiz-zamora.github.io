@@ -144,9 +144,16 @@ if (formContacto) {
     const correo = document.querySelector("#correo").value.trim();
     const mensaje = document.querySelector("#mensaje").value.trim();
 
-    formEstado.textContent = "Enviando mensaje...";
+    formEstado.textContent = "Enviando mensaje... (puede tardar unos segundos)";
 
     // try / catch = "intenta enviar; si falla internet, avisa sin romper la página"
+    // Límite de espera: si FormSubmit no responde en 15 segundos, se cancela.
+    // AbortController = un "botón de cancelar" para el fetch.
+    const cancelador = new AbortController();
+    const temporizador = setTimeout(function () {
+      cancelador.abort(); // pasados 30 000 milisegundos (30 s), cancela el envío
+    }, 30000);
+
     try {
       // fetch = enviar datos a otra página de internet.
       // await = esperar la respuesta antes de seguir
@@ -154,6 +161,7 @@ if (formContacto) {
         "https://formsubmit.co/ajax/8ba69ffa96859d7de63cf8f29b613604",
         {
           method: "POST", // POST = enviar datos
+          signal: cancelador.signal, // conecta el fetch con el "botón de cancelar"
           headers: {
             "Content-Type": "application/json", // los datos van en formato JSON
             Accept: "application/json", // la respuesta también
@@ -181,9 +189,18 @@ if (formContacto) {
           "No se pudo enviar. Escríbeme directamente a ruzae1@gmail.com.";
       }
     } catch (error) {
-      // sin internet o el servicio no respondió
-      formEstado.textContent =
-        "No se pudo enviar. Revisa tu conexión o escríbeme a ruzae1@gmail.com.";
+      // Entra aquí si no hay internet o si se cumplieron los 15 segundos
+      if (error.name === "AbortError") {
+        // AbortError = lo canceló el temporizador
+        formEstado.textContent =
+          "El envío está tardando demasiado. Escríbeme directamente a ruzae1@gmail.com.";
+      } else {
+        formEstado.textContent =
+          "No se pudo enviar. Revisa tu conexión o escríbeme a ruzae1@gmail.com.";
+      }
+    } finally {
+      // finally = se ejecuta SIEMPRE, salga bien o mal: apaga el temporizador
+      clearTimeout(temporizador);
     }
   });
 }

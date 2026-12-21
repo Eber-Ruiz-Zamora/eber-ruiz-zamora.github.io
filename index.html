@@ -11,6 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Texto de la pestaña del navegador -->
     <title>Eber Ruiz Zamora | Portafolio</title>
+    <!-- Descripción: el texto que muestra Google debajo del título en los resultados -->
+    <meta
+      name="description"
+      content="Portafolio de Eber Ruiz Zamora, ingeniero de sistemas en Cartagena: análisis de datos para salud y logística farmacéutica con SQL, Power BI y desarrollo web."
+    />
 
     <!-- Fuentes de Google: Inter (texto) y Poppins (títulos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -226,8 +231,8 @@
           Escríbeme.
         </p>
 
-        <!-- Formulario: al enviarlo, JavaScript abre el correo del visitante
-             con el mensaje ya escrito para ruzae1@gmail.com -->
+        <!-- Formulario: al enviarlo, JavaScript (main.js) manda los datos a FormSubmit,
+             y FormSubmit los reenvía como correo a ruzae1@gmail.com -->
         <form id="form-contacto">
           <!-- label for = id del campo: al hacer clic en el texto, se activa el campo.
                required = obligatorio: no deja enviar si está vacío -->
@@ -275,14 +280,19 @@
         <!-- Otras formas de contacto: mailto abre el correo -->
         <p>
           <a href="mailto:ruzae1@gmail.com">ruzae1@gmail.com</a> |
-          <!-- target="_blank": abre el enlace en una pestaña nueva -->
+          <!-- target="_blank": abre el enlace en una pestaña nueva.
+               rel="noopener noreferrer": protege tu página cuando se abre otra pestaña -->
           <a
             href="https://www.linkedin.com/in/eber-ruiz-ingeniero-sistema-base-datos"
             target="_blank"
+            rel="noopener noreferrer"
             >LinkedIn</a
           >
           |
-          <a href="https://github.com/Eber-Ruiz-Zamora" target="_blank"
+          <a
+            href="https://github.com/Eber-Ruiz-Zamora"
+            target="_blank"
+            rel="noopener noreferrer"
             >GitHub</a
           >
         </p>
@@ -293,18 +303,25 @@
     <footer>
       <!-- El año lo pone JavaScript (busca el span con id "anio") -->
       <p>© <span id="anio">2026</span> Eber Ruiz Zamora</p>
+      <!-- Enlaces del pie: se repiten a propósito, para tenerlos a mano al final de la página -->
       <p>
-        <a href="https://github.com/Eber-Ruiz-Zamora" target="_blank">GitHub</a>
+        <a
+          href="https://github.com/Eber-Ruiz-Zamora"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
         |
         <a
           href="https://www.linkedin.com/in/eber-ruiz-ingeniero-sistema-base-datos"
           target="_blank"
+          rel="noopener noreferrer"
           >LinkedIn</a
         >
       </p>
     </footer>
 
-    <!-- Botón de modo oscuro (Parte B de la sesión 27).
+    <!-- Botón de modo oscuro.
          El CSS lo deja fijo abajo a la derecha y JavaScript cambia el tema -->
     <button class="modo-boton" aria-label="Activar modo oscuro">🌙</button>
   </body>
