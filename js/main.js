@@ -56,10 +56,30 @@ function crearTarjeta(proyecto) {
   `;
 }
 
+// Dibuja SOLO las tarjetas de una categoría ("Todos" = todas)
+function mostrarProyectos(categoria) {
+  listaProyectos.innerHTML = ""; // vacía la caja antes de dibujar
+  for (const proyecto of proyectos) {
+    if (categoria === "Todos" || proyecto.categoria === categoria) {
+      listaProyectos.innerHTML += crearTarjeta(proyecto);
+    }
+  }
+}
+
 // Solo en las páginas que tienen el contenedor (index.html sí, cv.html no)
 if (listaProyectos) {
-  for (const proyecto of proyectos) {
-    listaProyectos.innerHTML += crearTarjeta(proyecto);
+  mostrarProyectos("Todos"); // al cargar, se ven todos
+
+  // Cada botón de filtro, al hacer clic, se marca como activo y filtra
+  const botonesFiltro = document.querySelectorAll(".filtro");
+  for (const boton of botonesFiltro) {
+    boton.addEventListener("click", function () {
+      for (const otro of botonesFiltro) {
+        otro.classList.remove("activo");
+      }
+      boton.classList.add("activo");
+      mostrarProyectos(boton.dataset.categoria);
+    });
   }
 }
 

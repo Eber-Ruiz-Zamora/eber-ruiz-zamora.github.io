@@ -108,15 +108,17 @@ nav a:hover {
   background-color: var(--color-acento); /* fondo turquesa */
   color: white; /* letra blanca, para que se lea sobre el turquesa */
 }
+
 /* Botón del menú hamburguesa: escondido en pantallas grandes */
 .menu-boton {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 28px;
-  color: var(--color-principal);
-  cursor: pointer;
+  display: none; /* en computador no se ve */
+  background: none; /* sin el fondo gris de los botones */
+  border: none; /* sin borde */
+  font-size: 28px; /* símbolo grande, fácil de tocar */
+  color: var(--color-principal); /* morado */
+  cursor: pointer; /* manito al pasar el mouse */
 }
+
 /* ===== 8. Foto al lado del texto: portafolio y hoja de vida =====
    #inicio = sección con id="inicio" (en index.html)
    #cv-inicio = sección con id="cv-inicio" (en cv.html)
@@ -134,9 +136,41 @@ nav a:hover {
   border-radius: 12px; /* esquinas redondeadas */
 }
 
-/* ===== 9. Proyectos: cuadrícula de tarjetas =====
+/* ===== 9. Proyectos: filtros y cuadrícula de tarjetas ===== */
+
+/* Botones de filtro de proyectos (Todos, Web, Power BI, Python) */
+.filtros {
+  display: flex; /* botones en fila */
+  flex-wrap: wrap; /* si no caben, bajan a otra fila */
+  gap: 8px; /* espacio entre botones */
+  margin-bottom: 20px; /* espacio antes de las tarjetas */
+}
+
+.filtro {
+  font-family: var(--fuente-texto); /* misma letra del texto */
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 16px; /* espacio adentro del botón */
+  border: 2px solid var(--color-acento); /* borde turquesa */
+  border-radius: 20px; /* forma de píldora */
+  background-color: white;
+  color: var(--color-acento); /* letra turquesa */
+  cursor: pointer; /* manito al pasar el mouse */
+  transition:
+    background-color 0.3s,
+    color 0.3s; /* cambio suave */
+}
+
+/* El botón activo (y el que tiene el mouse encima) se pinta de turquesa */
+.filtro:hover,
+.filtro.activo {
+  background-color: var(--color-acento); /* fondo turquesa */
+  color: white; /* letra blanca */
+}
+
+/* La cuadrícula de tarjetas.
    El punto selecciona por clase: class="proyectos-grid".
-   Es la caja (div) que agrupa los 3 article de proyectos. */
+   Es la caja (div) donde JavaScript dibuja las tarjetas. */
 .proyectos-grid {
   display: grid; /* GRID: arma una cuadrícula */
   grid-template-columns: 1fr 1fr 1fr; /* 3 columnas iguales (fr = fracción) */
