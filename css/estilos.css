@@ -214,6 +214,15 @@ nav a:hover {
   margin-top: 0; /* sin espacio arriba: queda pegado al borde superior */
 }
 
+.proyectos-grid img {
+  /* la imagen de la tarjeta (por ahora, el dashboard de dengue) */
+  width: 100%; /* ocupa todo el ancho de la tarjeta */
+  height: auto; /* el alto se ajusta solo: la imagen no se deforma */
+  border-radius: 8px; /* esquinas redondeadas, como la tarjeta */
+  border: 1px solid var(--color-borde); /* borde gris claro */
+  margin-bottom: 12px; /* espacio antes del título */
+}
+
 /* ===== 10. Formulario de contacto ===== */
 input,
 textarea {

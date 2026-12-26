@@ -20,13 +20,19 @@ const proyectos = [
     enlace: "https://github.com/Eber-Ruiz-Zamora/eber-ruiz-zamora.github.io",
   },
   {
-    titulo: "Indicadores de salud pública de Bolívar",
+    // Proyecto 2 (diciembre de 2026): reemplaza a la ficha "en construcción" de salud pública
+    titulo: "Dengue en Bolívar 2024–2025",
     descripcion:
-      "Tablero para hacer seguimiento a indicadores de salud pública del departamento con datos abiertos, a partir de mi experiencia como analista en la Secretaría de Salud.",
-    herramientas: "MySQL, SQL, Power Query y Power BI",
-    estado: "En construcción (enero de 2027)",
+      "Dashboard que muestra dónde, cuándo y a quién afecta más el dengue en Bolívar: tasa por 100.000 habitantes por municipio, curva epidémica por semana y riesgo por grupo de edad, con datos del SIVIGILA y del DANE.",
+    herramientas: "Power Query, MySQL (vistas y procedimientos), Power BI y DAX",
+    estado: "Publicado en diciembre de 2026",
     categoria: "Power BI",
-    enlace: "https://github.com/Eber-Ruiz-Zamora",
+    enlace: "https://github.com/Eber-Ruiz-Zamora/dengue-bolivar-sql-powerbi",
+    // Campos opcionales: solo los tienen los proyectos con imagen o con un segundo enlace
+    imagen: "assets/img/dashboard-dengue.png",
+    textoImagen: "Dashboard de dengue en Bolívar con tarjetas, ranking de municipios, curva por semana y tasa por edad",
+    enlace2: "https://github.com/Eber-Ruiz-Zamora/dengue-bolivar-sql-powerbi/blob/main/docs/dashboard-dengue-bolivar.pdf",
+    textoEnlace2: "Ver dashboard (PDF)",
   },
   {
     titulo: "App de inventario farmacéutico",
@@ -46,14 +52,28 @@ const listaProyectos = document.querySelector("#lista-proyectos");
 // Plantilla: recibe UNA ficha y devuelve el HTML de SU tarjeta.
 // Las comillas invertidas permiten varias líneas y meter datos con ${ }
 function crearTarjeta(proyecto) {
+  // Imagen: solo si la ficha tiene el campo "imagen"; si no, queda vacío ("")
+  // loading="lazy" = la imagen se carga cuando el visitante baja hasta ella
+  let imagenHTML = "";
+  if (proyecto.imagen) {
+    imagenHTML = `<img src="${proyecto.imagen}" alt="${proyecto.textoImagen}" loading="lazy" />`;
+  }
+
+  // Segundo enlace (por ejemplo, el PDF del dashboard): solo si la ficha lo tiene
+  let enlace2HTML = "";
+  if (proyecto.enlace2) {
+    enlace2HTML = ` | <a href="${proyecto.enlace2}" target="_blank" rel="noopener noreferrer">${proyecto.textoEnlace2}</a>`;
+  }
+
   return `
     <article>
+      ${imagenHTML}
       <h3>${proyecto.titulo}</h3>
       <p>${proyecto.descripcion}</p>
       <ul>
         <li><strong>Herramientas:</strong> ${proyecto.herramientas}</li>
         <li><strong>Estado:</strong> ${proyecto.estado}</li>
-        <li><a href="${proyecto.enlace}" target="_blank">Ver en GitHub</a></li>
+        <li><a href="${proyecto.enlace}" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>${enlace2HTML}</li>
       </ul>
     </article>
   `;
